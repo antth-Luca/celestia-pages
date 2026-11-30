@@ -22,19 +22,18 @@
     --glass-blur: blur(8px);
     --glass-blur-hover: blur(12px);
     --glass-bg: rgba(15, 18, 24, .05);
-    --glass-border: rgba(255, 255, 255, .1);
     --glass-shadow:
         0 8px 32px rgba(0, 0, 0, .55),
         inset -2px -2px 0 rgba(255, 255, 255, 0.1);
     --reflection: linear-gradient(
         135deg,
-        rgba(255, 255, 255, .6) 0%,
+        rgba(255, 255, 255, .3) 0%,
         rgba(255, 255, 255, 0) 50%,
         rgba(255, 255, 255, .15) 100%
     );
     --reflection-hover: linear-gradient(
         135deg,
-        rgba(255, 255, 255, .8) 0%,
+        rgba(255, 255, 255, .6) 0%,
         rgba(255, 255, 255, 0) 50%,
         rgba(255, 255, 255, .3) 100%
     );
@@ -94,7 +93,6 @@ body {
     background: var(--glass-bg);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
 
     &:hover {
@@ -109,10 +107,12 @@ body {
         border-radius: inherit;
         padding: 1px;
         background: var(--reflection);
+
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
         mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
+
         pointer-events: none;
     }
 }

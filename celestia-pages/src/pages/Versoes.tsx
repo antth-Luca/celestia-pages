@@ -31,10 +31,10 @@ export const Versoes: React.FC<VersoesProps> = ({ versions, features }) => {
         {/* Versions Section */}
         <section id="versoes" className="relative pb-20 px-6 max-w-6xl mx-auto">
             <h4 className="text-xl font-bold text-brand-500 mb-4">Muito conteúdo planejado</h4>
-            <div className="relative border-l-2 border-brand-800/40 ml-4 md:ml-6 flex flex-col gap-8">
+            <div className="relative flex flex-col gap-8">
 
                 {/* Selector carousel */}
-                <div className="flex gap-4 overflow-x-auto py-2 px-1 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-brand-500/40 scrollbar-track-transparent">
+                <div className="flex gap-4 overflow-x-auto p-2 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-brand-500/40 scrollbar-track-transparent">
                     {Object.entries(versions).map(([k, vs]) => (
                             <button
                                 key={k}
