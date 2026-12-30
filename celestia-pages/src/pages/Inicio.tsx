@@ -2,14 +2,13 @@ import { useEffect } from "react"
 import { CONFIG } from "../config"
 import { ArrowRight, ArrowUpRight, Blocks, BookOpen, CodeXml, Compass, Hammer, HeartHandshake, Palette, ShelvingUnit, Shield, Sparkles, SquareStack, Users } from "lucide-react"
 import type { VersionsData } from "../data/VersionData"
-import type LinkData from "../data/LinkData"
+import { pageUrls } from "../routes"
 
 interface InicioProps {
     versions: VersionsData
-    links: LinkData[]
 }
 
-export const Inicio: React.FC<InicioProps> = ({ versions, links }) => {
+export const Inicio: React.FC<InicioProps> = ({ versions }) => {
     useEffect(() => {
         document.title = `Início${CONFIG.APP_NAME}`
     }, [])
@@ -233,8 +232,8 @@ export const Inicio: React.FC<InicioProps> = ({ versions, links }) => {
                     <ArrowUpRight size={18} className="opacity-50 group-hover:opacity-100" />
                 </a>
 
-                <button
-                    onClick={links[2].onClick}
+                <a
+                    href={pageUrls.versoes}
                     className="glass-card group flex flex-col items-center text-center gap-3 cursor-pointer"
                 >
                     <SquareStack size={32} />
@@ -245,10 +244,10 @@ export const Inicio: React.FC<InicioProps> = ({ versions, links }) => {
                         </p>
                     </div>
                     <ArrowRight size={18} className="opacity-50 group-hover:opacity-100" />
-                </button>
+                </a>
 
-                <button
-                    onClick={links[1].onClick}
+                <a
+                    href={pageUrls.sobre}
                     className="glass-card group flex flex-col items-center text-center gap-3 cursor-pointer"
                 >
                     <ShelvingUnit size={32} />
@@ -259,7 +258,7 @@ export const Inicio: React.FC<InicioProps> = ({ versions, links }) => {
                         </p>
                     </div>
                     <ArrowRight size={18} className="opacity-50 group-hover:opacity-100" />
-                </button>
+                </a>
 
                 <div
                     className="glass-card group flex flex-col items-center text-center gap-3"

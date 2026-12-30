@@ -7,8 +7,7 @@ import Sobre from "./pages/Sobre";
 import { Versoes } from "./pages/Versoes";
 import type { VersionsData } from "./data/VersionData";
 import type { FeaturesData } from "./data/FeatureData";
-
-type Page = "inicio" | "sobre" | "versoes";
+import { getCurrentPage, pageLinks, pageUrls } from "./routes";
 
 export default function App() {
     const [versions, setVersions] = useState<VersionsData>({});
@@ -17,22 +16,7 @@ export default function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const [currentPage, setCurrentPage] = useState<Page>("inicio");
-
-    const links = [
-        {
-            onClick: () => setCurrentPage("inicio"),
-            label: "Início"
-        },
-        {
-            onClick: () => setCurrentPage("sobre"),
-            label: "Sobre o jogo"
-        },
-        {
-            onClick: () => setCurrentPage("versoes"),
-            label: "Versões"
-        }
-    ];
+    const currentPage = getCurrentPage(window.location.pathname);
 
     // Loading data
     useEffect(() => {
@@ -44,10 +28,10 @@ export default function App() {
                 setError(null);
 
                 const [versionsResponse, featuresResponse] = await Promise.all([
-                    fetch("data/versions.json", {
+                    fetch(`${import.meta.env.BASE_URL}data/versions.json`, {
                         signal: controller.signal
                     }),
-                    fetch("data/features.json", {
+                    fetch(`${import.meta.env.BASE_URL}data/features.json`, {
                         signal: controller.signal
                     })
                 ]);
@@ -135,10 +119,10 @@ export default function App() {
     return (
         <ContentContainer content={<>
             <TopNavBar
-                homeURL="#"
-                logoSrc="/celestia-pages/icon.png"
+                homeURL={pageUrls.inicio}
+                logoSrc={`${import.meta.env.BASE_URL}icon.png`}
                 title="Celestia"
-                links={links}
+                links={pageLinks}
             />
 
             <main>
@@ -148,7 +132,7 @@ export default function App() {
 
                         <div className="w-full md:w-2/3 text-right">
                             <img
-                                src="logo.png"
+                                src={`${import.meta.env.BASE_URL}logo.png`}
                                 alt="Logo de Celestia"
                                 className="pixelated w-full md:w-2/3"
                             />
@@ -164,7 +148,11 @@ export default function App() {
                 {
                     currentPage === "sobre" ? <Sobre /> :
                     currentPage === "versoes" ? <Versoes versions={versions} features={features} /> :
-                    <Inicio versions={versions} links={links} />
+                    currentPage === "inicio" ? <Inicio versions={versions} /> :
+                    <section className="px-6 pb-20 text-center">
+                        <h2 className="text-3xl font-bold">Página não encontrada</h2>
+                        <a href={pageUrls.inicio} className="text-brand-400">Voltar ao início</a>
+                    </section>
                 }
             </main>
 

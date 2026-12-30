@@ -26,8 +26,8 @@ export const TopNavBar: React.FC<TNBProps> = ({ homeURL, logoSrc, title, links }
 
                 <div className="hidden md:flex items-center gap-8 px-2 md:px-3 text-sm font-medium text-slate-300">
                     {
-                        links.map(({ onClick, label }) => (
-                            <a key={label.toLowerCase()} onClick={onClick} className="cursor-pointer hover:text-brand-600 transition-colors">{label}</a>
+                        links.map(({ href, label }) => (
+                            <a key={href} href={href} className="hover:text-brand-600 transition-colors">{label}</a>
                         ))
                     }
                 </div>
@@ -53,13 +53,11 @@ export const TopNavBar: React.FC<TNBProps> = ({ homeURL, logoSrc, title, links }
 
                         <div className="flex flex-col gap-6 flex-grow">
                             {
-                                links.map(({ onClick, label }) => (
+                                links.map(({ href, label }) => (
                                     <a
-                                        key={label.toLowerCase()}
-                                        onClick={() => {
-                                            setIsMenuOpen(false)
-                                            onClick()
-                                        }}
+                                        key={href}
+                                        href={href}
+                                        onClick={() => setIsMenuOpen(false)}
                                         className="text-lg font-bold text-slate-900 dark:text-white tracking-tighter"
                                     >
                                         {label}

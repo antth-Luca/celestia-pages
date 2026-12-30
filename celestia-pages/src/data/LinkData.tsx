@@ -1,4 +1,4 @@
 export default interface LinkData {
-    onClick: () => void
+    href: string
     label: string
 }
