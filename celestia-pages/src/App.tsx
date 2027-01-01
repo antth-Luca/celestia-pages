@@ -8,6 +8,7 @@ import { Versoes } from "./pages/Versoes";
 import type { VersionsData } from "./data/VersionData";
 import type { FeaturesData } from "./data/FeatureData";
 import { getCurrentPage, pageLinks, pageUrls } from "./routes";
+import Api from "./pages/Api";
 
 export default function App() {
     const [versions, setVersions] = useState<VersionsData>({});
@@ -147,6 +148,7 @@ export default function App() {
                 {/* Page Content */}
                 {
                     currentPage === "sobre" ? <Sobre /> :
+                    currentPage === "api" ? <Api /> :
                     currentPage === "versoes" ? <Versoes versions={versions} features={features} /> :
                     currentPage === "inicio" ? <Inicio versions={versions} /> :
                     <section className="px-6 pb-20 text-center">

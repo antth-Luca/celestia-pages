@@ -2,14 +2,14 @@
     "pre": {
         "fundacoes": {
             "desc": "Fundações: Sistema de eventos, sistema de registro de conteúdos, início de ResMaid (módulo responsável por obter e tratar assets e data) e mundo base (com geração procedural e renderização por chunks).",
-            "submit": false
+            "submit": true
         },
         "combate": {
             "desc": "Combate: Sistema de atributos para entidades (para o Jogador, com UI), inimigo Zumbi e Jogador que se move e sofre dano (com empurrão)(o Jogador especificamente, armazena dano para futura regeneração).",
-            "submit": false
+            "submit": true
         },
         "inventario": {
-            "desc": "Inventário: Classes de Item e ItemStack, sistema de ItemComponents, inventário das entidades (para Jogadpr, com UI), entidade de item dropado no mundo, coleta e uso de item pelo jogador.",
+            "desc": "Inventário: Classes de Item e ItemStack, sistema de ItemComponents, inventário das entidades (para Jogador, com UI), entidade de item dropado no mundo, coleta e uso de item pelo jogador.",
             "submit": false
         },
         "sobrevivencia": {
@@ -57,7 +57,12 @@
             "submit": false
         }
     },
-    "ato1": { },
+    "ato1": {
+        "conteudo": {
+            "desc": "Adição de todo o conteúdo base: biomas, comidas, plantas, receitas, conquistas e tudo mais.",
+            "submit": false
+        }
+    },
     "horizontes": {
         "campo_flores": {
             "desc": "Bioma: Campo de Flores.",

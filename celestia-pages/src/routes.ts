@@ -5,11 +5,12 @@ const base = import.meta.env.BASE_URL
 export const pageUrls = {
     inicio: base,
     sobre: `${base}sobre/`,
+    api: `${base}starforge/`,
     versoes: `${base}versoes/`
 }
 
 export const pageLinks: LinkData[] = [
-    { href: pageUrls.inicio, label: "Início" },
+    { href: pageUrls.api, label: "StarForge" },
     { href: pageUrls.sobre, label: "Sobre o jogo" },
     { href: pageUrls.versoes, label: "Versões" }
 ]
